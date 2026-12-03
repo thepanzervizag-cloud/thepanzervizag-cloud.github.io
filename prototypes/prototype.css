@@ -7,4 +7,4 @@ body:has(main.property) > header {
   background:linear-gradient(90deg,#fff9ed80,#fff9eda6 50%,#fff9ed38),url('/assets/vizag-coast-at-dusk.webp') center 33% / cover;
   border-bottom:0;
 }
-body:has(main.property) > header img {width:clamp(126px,13vw,164px)}
+body:has(main.property) > header img {width:clamp(126px,13vw,164px);mix-blend-mode:normal}
