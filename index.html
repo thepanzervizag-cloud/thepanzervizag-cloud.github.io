@@ -1,6 +1,31 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Panzer Luxury Residences — executive living for weeks to months."><title>Panzer Luxury Residences</title><link rel="stylesheet" href="/assets/residence-photos.css"></head><body><link rel="stylesheet" href="/assets/city-route.css?v=coast-36b36eb"><script type="module" src="/assets/city-route.mjs?v=coast-36b36eb"></script><script type="module" src="/assets/prototype.mjs?v=residence-names-1"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Rubik:wght@400;500&display=swap">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Panzer Luxury Residences — executive living for weeks to months."><title>Panzer Luxury Residences</title><link rel="preload" as="image" href="/assets/panzer-header-logo.webp" fetchpriority="high">
+<style>
+  html.pz-intro-pending { background: #f2eadb; }
+  .pz-intro-pending #panzer-home .pz-atmosphere { min-height: 100svh; }
+  .pz-intro-pending #panzer-home .pz-head { z-index: 2; }
+  .pz-intro-pending #panzer-home .pz-main-logo { opacity: 0; }
+  .pz-intro-pending #panzer-home :is(.pz-nav,.pz-menu,.pz-hero > .pz-eyebrow,.pz-hero > #pz-headline,.pz-hero > .pz-intro,.pz-hero > .pz-search,.pz-hero > .pz-motion-toggle) {
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+<script>
+  if (typeof Element.prototype.animate === 'function'
+      && !matchMedia('(prefers-reduced-motion: reduce)').matches
+      && !location.hash
+      && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    const root = document.documentElement;
+    root.classList.add('pz-intro-pending');
+    // Fail open if the intro script or logo takes too long to load.
+    window.setTimeout(() => {
+      if (!root.classList.contains('pz-intro-running')) root.classList.remove('pz-intro-pending');
+    }, 850);
+  }
+</script>
+<link rel="stylesheet" href="/assets/residence-photos.css"></head><body><link rel="stylesheet" href="/assets/city-route.css?v=coast-36b36eb"><script type="module" src="/assets/city-route.mjs?v=coast-36b36eb"></script><script type="module" src="/assets/prototype.mjs?v=residence-names-1"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Rubik:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/hero-motion.css?v=coast-36b36eb">
-<script type="module" src="/assets/hero-motion.mjs?v=coast-36b36eb"></script>
+<script type="module" src="/assets/hero-motion.mjs?v=homepage-intro-1"></script>
+<script type="module" src="/assets/hero-intro.mjs?v=logo-2"></script>
 <script type="module" src="/assets/city-search.mjs?v=india"></script>
 <script type="module" src="/assets/story-stack.mjs?v=residence-photos-1"></script>
 <script type="module" src="/assets/desktop-journey.mjs?v=companion-reveal-1"></script>
@@ -234,8 +259,9 @@ html{scroll-behavior:smooth}body{margin:0;background:#FFF9ED}button,a,input{-web
 <link rel="stylesheet" href="/assets/story-stack.css?v=residence-photos-1">
 <link rel="stylesheet" href="/assets/desktop-journey.css?v=companion-halo-3">
 <div id="panzer-home">
+  <div class="pz-atmosphere" aria-hidden="true"><div class="pz-cloud pz-cloud-navy"></div><div class="pz-cloud pz-cloud-gold"></div><div class="pz-cloud pz-cloud-teal"></div><div class="pz-cloud pz-cloud-apricot"></div></div>
   <header class="pz-head pz-wrap" id="pz-top">
-    <a href="/" aria-label="Panzer Luxury Residences home"><img class="pz-main-logo" src="/assets/panzer-main-logo-transparent.png" alt="PANZER Luxury Residences"></a>
+    <a href="/" aria-label="Panzer Luxury Residences home"><img class="pz-main-logo" src="/assets/panzer-header-logo.webp" width="840" height="281" fetchpriority="high" alt="PANZER Luxury Residences"></a>
     <button type="button" class="pz-menu cursor-interaction" aria-expanded="false" aria-controls="pz-nav">Menu</button>
     <nav class="pz-nav" id="pz-nav" aria-label="Main navigation"><a href="#pz-story">Our story</a><a href="#pz-living">Living</a><a href="/prototypes/city.html">Our city</a><a href="#pz-residences" class="pz-link-cta">Find a residence ↗</a><a class="pz-city-nav" href="#introduction">The city</a><a class="pz-city-nav pz-link-cta" href="#residencies">Residencies</a></nav>
   </header>
