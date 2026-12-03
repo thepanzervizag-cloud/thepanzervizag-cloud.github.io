@@ -91,13 +91,16 @@ export function initHeroMotion(root){
   const header=root.querySelector('.pz-head');
   const form=root.querySelector('.pz-search');
   if(!hero||!header||!form)return;
-  const atmosphere=document.createElement('div');
-  atmosphere.className='pz-atmosphere';atmosphere.setAttribute('aria-hidden','true');root.prepend(atmosphere);
-  const clouds=[];
-  for(const colour of ['navy','gold','teal','apricot']){
-    const cloud=document.createElement('div');cloud.className=`pz-cloud pz-cloud-${colour}`;atmosphere.append(cloud);
-    clouds.push(cloud);
+  // The homepage paints the same atmosphere before JS; other pages build it here.
+  let atmosphere=root.querySelector(':scope > .pz-atmosphere');
+  if(!atmosphere){
+    atmosphere=document.createElement('div');
+    atmosphere.className='pz-atmosphere';atmosphere.setAttribute('aria-hidden','true');root.prepend(atmosphere);
+    for(const colour of ['navy','gold','teal','apricot']){
+      const cloud=document.createElement('div');cloud.className=`pz-cloud pz-cloud-${colour}`;atmosphere.append(cloud);
+    }
   }
+  const clouds=[...atmosphere.querySelectorAll('.pz-cloud')];
   const drift=createCloudDrift(clouds),motionPreference=window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const syncDrift=()=>drift.sync({paused:root.classList.contains('pz-motion-paused')||root.classList.contains('pz-search-focused')||document.hidden,reduced:motionPreference?.matches});
   motionPreference?.addEventListener('change',syncDrift);
