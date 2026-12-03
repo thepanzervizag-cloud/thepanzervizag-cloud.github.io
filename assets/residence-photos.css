@@ -1,70 +1,70 @@
-#panzer-home .pz-property-art img,
-.property .related-grid img,
-.property .gallery > figure img,
-.pz-city-details .story .residency-photos > img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #e7e3d8;
-}
-
-.pz-city-details .story .residency-photos {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  gap: 8px;
-}
-
-.pz-city-details .story .residency-photos > img {
+/* Keep the street facade legible in both the search cards and photo galleries. */
+#panzer-home .pz-property-art {
   aspect-ratio: 4 / 5;
 }
-
-.pz-city-details .residency-photos > div,
-.property .gallery > div {
-  display: grid;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.pz-city-details .story .residency-photos > div img,
-.property .gallery > div img {
+#panzer-home .pz-property-art img,
+.property .related-grid img,
+.property .gallery img,
+.pz-city-details .story .residency-photos img {
   display: block;
   width: 100%;
   height: 100%;
+  min-width: 0;
   min-height: 0;
-  aspect-ratio: auto;
   object-fit: cover;
+  background: #ebe5d8;
 }
+img[src*="rama-exterior"] { object-position: 50% 36%; }
+img[src*="seeta-exterior"] { object-position: 50% 40%; }
 
+.pz-city-details .story .residency-photos,
 .property .gallery {
-  grid-template-rows: clamp(340px, 46vw, 560px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(5px, .8vw, 12px);
 }
-
-.property .related-grid img {
-  height: auto;
+.pz-city-details .story .residency-photos {
+  aspect-ratio: 1.38;
+  grid-template-rows: minmax(0, 1fr);
 }
+.property .gallery {
+  grid-template-rows: clamp(360px, 48vw, 640px);
+}
+.property .gallery > figure { min-height: 0; }
+.pz-city-details .story .residency-photos > div,
+.property .gallery > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  min-height: 0;
+  gap: inherit;
+}
+.property .related-grid img { height: auto; aspect-ratio: 1 / 1; }
 
 @media (max-width: 760px) {
-  .pz-city-details .story .residency-photos,
-  .property .gallery {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto;
+  .property .gallery { grid-template-rows: clamp(240px, 68vw, 480px); }
+  #panzer-home .pz-property {
+    display: grid;
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
   }
+  #panzer-home .pz-property-art { aspect-ratio: auto; min-height: 185px; }
+  #panzer-home .pz-property-art img { position: absolute; inset: 0; }
+  #panzer-home .pz-property-copy { padding: clamp(14px, 4vw, 24px); align-self: center; }
+  #panzer-home .pz-property-copy h3 { font-size: clamp(21px, 5.5vw, 30px); }
+}
 
-  .pz-city-details .story .residency-photos > img,
-  .property .gallery > figure img {
-    height: auto;
-    aspect-ratio: 5 / 4;
-  }
-
-  .pz-city-details .residency-photos > div,
-  .property .gallery > div {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto;
-  }
-
-  .pz-city-details .story .residency-photos > div img,
-  .property .gallery > div img {
-    aspect-ratio: 4 / 3;
-  }
+/* A full-height facade and two columns of interior photographs. */
+.property .gallery {
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 2fr);
+  grid-template-rows: clamp(320px, 40vw, 570px);
+}
+.property .gallery > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+}
+.property .gallery > div > figure:last-child:nth-child(3) { grid-row: span 2; }
+@media (max-width: 600px) {
+  .property .gallery { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+  .property .gallery > figure { aspect-ratio: 4 / 5; }
+  .property .gallery > div { grid-template-rows: repeat(2, clamp(98px, 31vw, 175px)); }
 }
