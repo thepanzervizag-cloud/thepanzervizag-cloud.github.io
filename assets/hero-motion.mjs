@@ -63,7 +63,7 @@ export function createCloudDrift(clouds,random=Math.random){
     if(reduced||typeof state.cloud.animate!=='function')return;
     const target=nextCloudTarget(state.position,random);
     const animation=state.cloud.animate([{transform:transform(state.position)},{transform:transform(target)}],{
-      duration:2050+random()*1350,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'
+      duration:1450+random()*950,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'
     });
     state.animation=animation;
     animation.onfinish=()=>{
